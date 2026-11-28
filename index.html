@@ -1,32 +1,32 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MAGICODE — Premium Clothing</title>
+  <title>DRIP — Premium Clothing</title>
 
-  <!-- FONTS: Bebas Neue للحروف الإنجليزي + Cairo للعربي -->
+  <!-- FONTS: Bebas Neue (display) + Barlow (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     /* ============================================================
-       CSS VARIABLES — عدّل الألوان والخطوط من هنا بسهولة
+       CSS VARIABLES — edit colors and fonts here
        ============================================================ */
     :root {
-      --clr-bg:        #326080;                 /* الأزرق الأساسي بتاعك */
-      --clr-surface:   #1d3d57;                 /* أغمق درجة من الأساسي */
-      --clr-card:      #244b69;                 /* الكروت */
-      --clr-accent:    #F2F2F2;                 /* اللون الرئيسي */
-      --clr-accent2:   #ff5a36;                 /* badges / تنبيهات */
-      --clr-gold:      #F5C77E;                 /* لمسة دافية (نجوم / تمييز) */
+      --clr-bg:        #326080;                 /* main blue */
+      --clr-surface:   #1d3d57;                 /* darker shade of main */
+      --clr-card:      #244b69;                 /* cards */
+      --clr-accent:    #F2F2F2;                 /* primary accent */
+      --clr-accent2:   #ff5a36;                 /* badges / alerts */
+      --clr-gold:      #F5C77E;                 /* warm highlight (stars / emphasis) */
       --clr-text:      #f5f7fa;
       --clr-muted:     rgba(255,255,255,0.72);
       --clr-border:    rgba(255,255,255,0.12);
 
-      --font-display:  'Bebas Neue', 'Cairo', sans-serif;
-      --font-body:     'Cairo', 'Barlow', sans-serif;
+      --font-display:  'Bebas Neue', 'Barlow', sans-serif;
+      --font-body:     'Barlow', sans-serif;
 
       --radius:        12px;
       --transition:    0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
@@ -184,7 +184,7 @@
       height: 1px;
       background: var(--clr-accent);
       transform: scaleX(0);
-      transform-origin: right;
+      transform-origin: left;
       transition: transform var(--transition);
     }
     .nav-links a:hover { color: var(--clr-text); }
@@ -270,7 +270,7 @@
     .hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to left, rgba(15,35,52,.78) 0%, rgba(15,35,52,.45) 60%, rgba(15,35,52,.3) 100%);
+      background: linear-gradient(to right, rgba(15,35,52,.78) 0%, rgba(15,35,52,.45) 60%, rgba(15,35,52,.3) 100%);
       z-index: -1;
     }
 
@@ -510,7 +510,7 @@
     }
     .product-price-old {
       font-size: 0.85rem; color: var(--clr-muted);
-      text-decoration: line-through; margin-right: 0.5rem;
+      text-decoration: line-through; margin-left: 0.5rem;
     }
     .product-sizes { display: flex; gap: 0.3rem; }
     .size-dot {
@@ -722,10 +722,10 @@
     .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
     .footer-col ul li a {
       font-size: 0.9rem; color: var(--clr-muted);
-      transition: color var(--transition-fast), padding-right var(--transition-fast);
+      transition: color var(--transition-fast), padding-left var(--transition-fast);
       display: inline-block;
     }
-    .footer-col ul li a:hover { color: var(--clr-text); padding-right: 4px; }
+    .footer-col ul li a:hover { color: var(--clr-text); padding-left: 4px; }
 
     .footer-bottom {
       border-top: 1px solid var(--clr-border);
@@ -854,17 +854,10 @@
     }
 
     /* ============================================================
-       ARABIC TYPOGRAPHY FIX
-       letter-spacing بيفصل حروف العربي — بنصفّره على كل النصوص العربي
+       TYPOGRAPHY — Bebas Neue only ships in regular weight
        ============================================================ */
-    .nav-links a, .hero-badge, .hero-title, .btn-primary, .btn-ghost,
-    .section-label, .section-title, .filter-tab, .quick-add, .banner-title,
-    .stat-label, .newsletter-title, .newsletter-form button, .footer-col h4,
-    .cart-total span, .checkout-btn, .cancel-btn, .cart-header h3 {
-      letter-spacing: 0;
-      text-transform: none;
-    }
-    .nav-links a { font-size: 0.95rem; font-weight: 600; }
+    .hero-title, .section-title, .banner-title, .newsletter-title, .cart-header h3 { font-weight: 400; }
+    .nav-links a { font-size: 0.95rem; font-weight: 600; letter-spacing: 0.04em; }
 
     /* ============================================================
        RESPONSIVE
@@ -905,18 +898,18 @@
     <button class="search-btn" onclick="openSearch()">🔍</button>
 
     <ul class="nav-links">
-      <li><a href="#products">المنتجات</a></li>
-      <li><a href="#featured">المميز</a></li>
-      <li><a href="#testimonials">آراء العملاء</a></li>
-      <li><a href="#newsletter">تواصل معنا</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#featured">Featured</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#newsletter">Contact Us</a></li>
     </ul>
 
     <div class="nav-actions">
-      <button class="cart-btn" onclick="toggleCart()" aria-label="عربة التسوق">
+      <button class="cart-btn" onclick="toggleCart()" aria-label="Shopping cart">
         🛒
         <span class="cart-count" id="cartCount">0</span>
       </button>
-      <button class="hamburger" id="hamburger" aria-label="القائمة" onclick="toggleMenu()">
+      <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu()">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -933,18 +926,18 @@
     <div class="hero-bg-text">MAGICODE</div>
 
     <div class="hero-content">
-      <span class="hero-badge">✦ كولكشن 2025</span>
+      <span class="hero-badge">✦ 2025 Collection</span>
       <h1 class="hero-title">
-        الستايل<br/>
-        <span>اللي بتدور</span><br/>
-        عليه
+        The Style<br/>
+        <span>You've Been</span><br/>
+        Looking For
       </h1>
       <p class="hero-subtitle">
-        ملابس بريميوم بجودة عالية وتصاميم فريدة — لأنك تستحق أحسن من كده.
+        Premium clothing with top-quality fabrics and unique designs — because you deserve better.
       </p>
       <div class="hero-actions">
-        <a href="#products" class="btn-primary">تسوّق دلوقتي</a>
-        <a href="#featured"  class="btn-ghost">شوف المميز</a>
+        <a href="#products" class="btn-primary">Shop Now</a>
+        <a href="#featured"  class="btn-ghost">See Featured</a>
       </div>
     </div>
 
@@ -961,9 +954,9 @@
         <div class="marquee-item"><span class="dot"></span>Premium Quality</div>
         <div class="marquee-item"><span class="dot"></span>Free Shipping</div>
         <div class="marquee-item"><span class="dot"></span>Easy Returns</div>
-        <div class="marquee-item"><span class="dot"></span>جودة عالية</div>
-        <div class="marquee-item"><span class="dot"></span>توصيل سريع</div>
-        <div class="marquee-item"><span class="dot"></span>تصاميم حصرية</div>
+        <div class="marquee-item"><span class="dot"></span>High Quality</div>
+        <div class="marquee-item"><span class="dot"></span>Fast Delivery</div>
+        <div class="marquee-item"><span class="dot"></span>Exclusive Designs</div>
         <div class="marquee-item"><span class="dot"></span>100% Cotton</div>
         <div class="marquee-item"><span class="dot"></span>New Drops Weekly</div>
       </template>
@@ -974,20 +967,20 @@
   <section id="products">
     <div class="products-header reveal">
       <div>
-        <p class="section-label">✦ كل المنتجات</p>
-        <h2 class="section-title">الكولكشن</h2>
+        <p class="section-label">✦ All Products</p>
+        <h2 class="section-title">The Collection</h2>
       </div>
       <div class="filter-tabs">
-        <button class="filter-tab active" onclick="filterProducts('all', this)">الكل</button>
-        <button class="filter-tab" onclick="filterProducts('polo', this)">بولو</button>
-        <button class="filter-tab" onclick="filterProducts('trousers', this)">بنطلون</button>
-        <button class="filter-tab" onclick="filterProducts('cap', this)">كاب</button>
+        <button class="filter-tab active" onclick="filterProducts('all', this)">All</button>
+        <button class="filter-tab" onclick="filterProducts('polo', this)">Polo</button>
+        <button class="filter-tab" onclick="filterProducts('trousers', this)">Trousers</button>
+        <button class="filter-tab" onclick="filterProducts('cap', this)">Caps</button>
       </div>
     </div>
 
     <div class="products-grid" id="productsGrid">
 
-      <a href="fc.html">
+      <a href="Index2.html">
         <div class="product-card reveal" data-category="polo" >
 
           <div class="product-img">
@@ -995,7 +988,7 @@
 
             <span class="badge badge-new">New</span>
             <button class="wishlist-btn" onclick="toggleWishlist(this)">♡</button>
-            <div class="quick-add" onclick="addToCart('Oversized Black Hoodie', 299)">+ أضف للكارت</div>
+            <div class="quick-add" onclick="addToCart('Oversized Black Hoodie', 299)">+ Add to Cart</div>
           </div>
           <div class="product-info">
             <p class="product-name">White fitted polo</p>
@@ -1008,7 +1001,7 @@
             <div class="product-meta">
               <div>
                 <span class="product-price-old">350</span>
-                <span class="product-price">299 ج</span>
+                <span class="product-price">EGP 299</span>
               </div>
             </div>
           </div>
@@ -1020,7 +1013,7 @@
           <img src="https://res.cloudinary.com/df5qqg0v0/image/upload/v1782508626/2f7e362c1a8861f9129f9f7ece79fbce_rsa7u0.jpg">
           <span class="badge badge-hot">HOT</span>
           <button class="wishlist-btn" onclick="toggleWishlist(this)">♡</button>
-          <div class="quick-add" onclick="addToCart('Vintage Washed Hoodie', 349)">+ أضف للكارت</div>
+          <div class="quick-add" onclick="addToCart('Vintage Washed Hoodie', 349)">+ Add to Cart</div>
         </div>
         <div class="product-info">
           <p class="product-name">White shirt</p>
@@ -1030,7 +1023,7 @@
             <span class="size-dot">L</span>
           </div>
           <div class="product-meta">
-            <span class="product-price">349 ج</span>
+            <span class="product-price">EGP 349</span>
           </div>
         </div>
       </div>
@@ -1039,7 +1032,7 @@
         <div class="product-img">
           <img src="https://res.cloudinary.com/df5qqg0v0/image/upload/v1782526044/3b8b847a34b1dd8d0d9926cdedaaabcf_ns5dlh.jpg">
           <button class="wishlist-btn" onclick="toggleWishlist(this)">♡</button>
-          <div class="quick-add" onclick="addToCart('Essential Drop-Shoulder Tee', 149)">+ أضف للكارت</div>
+          <div class="quick-add" onclick="addToCart('Essential Drop-Shoulder Tee', 149)">+ Add to Cart</div>
         </div>
         <div class="product-info">
           <p class="product-name">navy sweater by ralph lauren</p>
@@ -1050,7 +1043,7 @@
             <span class="size-dot">XL</span>
           </div>
           <div class="product-meta">
-            <span class="product-price">149 ج</span>
+            <span class="product-price">EGP 149</span>
           </div>
         </div>
       </div>
@@ -1060,7 +1053,7 @@
           <img src="https://res.cloudinary.com/df5qqg0v0/image/upload/v1782524794/b514ff7cdc92b45f8c39d237285a8223_fhw3xb.jpg">
           <span class="badge badge-sale">-25%</span>
           <button class="wishlist-btn" onclick="toggleWishlist(this)">♡</button>
-          <div class="quick-add" onclick="addToCart('Cream Zip Hoodie', 269)">+ أضف للكارت</div>
+          <div class="quick-add" onclick="addToCart('Cream Zip Hoodie', 269)">+ Add to Cart</div>
         </div>
         <div class="product-info">
           <p class="product-name">Men jeans</p>
@@ -1072,7 +1065,7 @@
           <div class="product-meta">
             <div>
               <span class="product-price-old">360</span>
-              <span class="product-price">269 ج</span>
+              <span class="product-price">EGP 269</span>
             </div>
           </div>
         </div>
@@ -1083,12 +1076,12 @@
           <img src="https://res.cloudinary.com/df5qqg0v0/image/upload/v1782524942/da8e7bf98fc5983a6580dcf890ac877a_bwdbiq.jpg">
           <span class="badge badge-new">New</span>
           <button class="wishlist-btn" onclick="toggleWishlist(this)">♡</button>
-          <div class="quick-add" onclick="addToCart('MAGICODE Snapback Cap', 99)">+ أضف للكارت</div>
+          <div class="quick-add" onclick="addToCart('DRIP Snapback Cap', 99)">+ Add to Cart</div>
         </div>
         <div class="product-info">
           <p class="product-name">White trousers</p>
           <div class="product-meta">
-            <span class="product-price">99 ج</span>
+            <span class="product-price">EGP 99</span>
           </div>
         </div>
       </div>
@@ -1097,7 +1090,7 @@
         <div class="product-img">
           <img src="https://res.cloudinary.com/df5qqg0v0/image/upload/v1782525071/d3a30d964f7e4ddbe36dd74475de35be_wlctra.jpg">
           <button class="wishlist-btn" onclick="toggleWishlist(this)">♡</button>
-          <div class="quick-add" onclick="addToCart('Acid Wash Hoodie', 319)">+ أضف للكارت</div>
+          <div class="quick-add" onclick="addToCart('Acid Wash Hoodie', 319)">+ Add to Cart</div>
         </div>
         <div class="product-info">
           <p class="product-name">Cap</p>
@@ -1107,7 +1100,7 @@
             <span class="size-dot">L</span>
           </div>
           <div class="product-meta">
-            <span class="product-price">319 ج</span>
+            <span class="product-price">EGP 319</span>
           </div>
         </div>
       </div>
@@ -1120,14 +1113,14 @@
     <div class="banner-content">
       <p class="banner-tag">✦ Limited Drop</p>
       <h2 class="banner-title">
-        الكولكشن<br/>
-        <em>المحدود</em>
+        The Limited<br/>
+        <em>Collection</em>
       </h2>
       <p class="banner-body">
-        تصاميم حصرية بكميات محدودة — لما تخلص تخلص.
-        اوردر دلوقتي قبل ما تفوتك الفرصة.
+        Exclusive designs in limited quantities — when they're gone, they're gone.
+        Order now before you miss your chance.
       </p>
-      <a href="#products" class="btn-primary banner-cta">اوردر دلوقتي</a>
+      <a href="#products" class="btn-primary banner-cta">Order Now</a>
     </div>
     <div class="banner-visual">🔥</div>
   </div>
@@ -1137,19 +1130,19 @@
     <div class="stats reveal">
       <div class="stat-item">
         <div class="stat-number" data-target="12000">0</div>
-        <div class="stat-label">عميل راضي</div>
+        <div class="stat-label">Happy Customers</div>
       </div>
       <div class="stat-item">
         <div class="stat-number" data-target="50">0</div>
-        <div class="stat-label">تصميم حصري</div>
+        <div class="stat-label">Exclusive Designs</div>
       </div>
       <div class="stat-item">
         <div class="stat-number" data-target="48">0</div>
-        <div class="stat-label">ساعة توصيل</div>
+        <div class="stat-label">Hour Delivery</div>
       </div>
       <div class="stat-item">
         <div class="stat-number" data-target="100">0</div>
-        <div class="stat-label">% قطن طبيعي</div>
+        <div class="stat-label">% Natural Cotton</div>
       </div>
     </div>
   </section>
@@ -1157,8 +1150,8 @@
   <!-- TESTIMONIALS -->
   <section id="testimonials">
     <div class="reveal">
-      <p class="section-label">✦ ما قاله العملاء</p>
-      <h2 class="section-title">آراء حقيقية</h2>
+      <p class="section-label">✦ What Customers Say</p>
+      <h2 class="section-title">Real Reviews</h2>
     </div>
 
     <div class="testimonials-grid">
@@ -1166,12 +1159,12 @@
       <div class="testimonial-card reveal">
         <div class="stars">★★★★★</div>
         <p class="testimonial-text">
-          "جودة تجنن وفعلاً فرق كبير عن اللي كنت بشتريه من قبل. الهودي وصل في يومين وكان مضبوط تماماً على المقاس."
+          "Amazing quality — a huge difference from what I used to buy. The hoodie arrived in two days and fit perfectly."
         </p>
         <div class="testimonial-author">
-          <div class="author-avatar">أح</div>
+          <div class="author-avatar">AS</div>
           <div>
-            <p class="author-name">أحمد سامي</p>
+            <p class="author-name">Ahmed Sami</p>
             <p class="author-handle">@ahmed.s</p>
           </div>
         </div>
@@ -1180,12 +1173,12 @@
       <div class="testimonial-card reveal">
         <div class="stars">★★★★★</div>
         <p class="testimonial-text">
-          "من أحسن المتاجر اللي تعاملت معاها. الـ packaging كان حلو جداً والهودي نفسه ستايل وجودة عالية. هرجع أطلب تاني."
+          "One of the best stores I've dealt with. The packaging was great and the hoodie itself is stylish and high quality. I'll order again."
         </p>
         <div class="testimonial-author">
-          <div class="author-avatar">سل</div>
+          <div class="author-avatar">SA</div>
           <div>
-            <p class="author-name">سلمى علي</p>
+            <p class="author-name">Salma Ali</p>
             <p class="author-handle">@salma.ali</p>
           </div>
         </div>
@@ -1194,12 +1187,12 @@
       <div class="testimonial-card reveal">
         <div class="stars">★★★★★</div>
         <p class="testimonial-text">
-          "كنت متردد في الأول بس بعد ما جرّبت قررت أطلب ٣ هوديز مرة واحدة 😂 الجودة بتتكلم عن نفسها."
+          "I was hesitant at first, but after trying one I ordered 3 hoodies at once 😂 The quality speaks for itself."
         </p>
         <div class="testimonial-author">
-          <div class="author-avatar">مح</div>
+          <div class="author-avatar">MA</div>
           <div>
-            <p class="author-name">محمد عبدالله</p>
+            <p class="author-name">Mohamed Abdullah</p>
             <p class="author-handle">@m.abdallah</p>
           </div>
         </div>
@@ -1211,11 +1204,11 @@
   <!-- NEWSLETTER -->
   <section class="newsletter" id="newsletter">
     <div class="reveal">
-      <h2 class="newsletter-title">ابقى على<br/><span style="color:var(--clr-gold)">الموضة</span></h2>
-      <p class="newsletter-sub">اشترك وكون أول واحد يعرف بالـ drops الجديدة والعروض الحصرية.</p>
+      <h2 class="newsletter-title">Stay on<br/><span style="color:var(--clr-gold)">Trend</span></h2>
+      <p class="newsletter-sub">Subscribe and be the first to know about new drops and exclusive offers.</p>
       <div class="newsletter-form">
-        <input type="email" placeholder="ايميلك هنا..." id="emailInput"/>
-        <button onclick="subscribeEmail()">اشترك</button>
+        <input type="email" placeholder="Your email here..." id="emailInput"/>
+        <button onclick="subscribeEmail()">Subscribe</button>
       </div>
     </div>
   </section>
@@ -1225,7 +1218,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="logo">MAGICODE</div>
-        <p>بنصنع هوديز بريميوم لناس بتعيش بأسلوبها. جودة حقيقية، تصاميم فريدة، توصيل سريع.</p>
+        <p>We make premium hoodies for people who live in their own style. Real quality, unique designs, fast delivery.</p>
         <div class="footer-socials">
           <a href="#" class="social-link" aria-label="Instagram">📸</a>
           <a href="#" class="social-link" aria-label="TikTok">🎵</a>
@@ -1235,38 +1228,38 @@
       </div>
 
       <div class="footer-col">
-        <h4>روابط سريعة</h4>
+        <h4>Quick Links</h4>
         <ul>
-          <li><a href="#home">الرئيسية</a></li>
-          <li><a href="#products">المنتجات</a></li>
-          <li><a href="#featured">المميز</a></li>
-          <li><a href="#testimonials">آراء العملاء</a></li>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#featured">Featured</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>خدمة العملاء</h4>
+        <h4>Customer Service</h4>
         <ul>
-          <li><a href="#">سياسة الإرجاع</a></li>
-          <li><a href="#">تتبع الطلب</a></li>
-          <li><a href="#">الأسئلة الشائعة</a></li>
-          <li><a href="#">تواصل معنا</a></li>
+          <li><a href="#">Return Policy</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Contact Us</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>تواصل</h4>
+        <h4>Contact</h4>
         <ul>
           <li><a href="#">info@drip.store</a></li>
           <li><a href="#">+20 100 000 0000</a></li>
-          <li><a href="#">القاهرة، مصر</a></li>
+          <li><a href="#">Cairo, Egypt</a></li>
         </ul>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <p>© 2025 DRIP Store. كل الحقوق محفوظة.</p>
-      <p>صُنع بـ ❤️ في مصر</p>
+      <p>© 2025 DRIP Store. All rights reserved.</p>
+      <p>Made with ❤️ in Egypt</p>
     </div>
   </footer>
 
@@ -1275,24 +1268,24 @@
 
   <div class="cart-sidebar" id="cartSidebar">
     <div class="cart-header">
-      <h3>الكارت 🛒</h3>
+      <h3>Cart 🛒</h3>
       <button class="close-cart" onclick="toggleCart()">✕</button>
     </div>
 
     <div class="cart-items" id="cartItems">
       <div class="cart-empty">
         <span class="icon">🛒</span>
-        <p>الكارت فاضي — تسوّق دلوقتي!</p>
+        <p>Your cart is empty — start shopping!</p>
       </div>
     </div>
 
     <div class="cart-footer">
       <div class="cart-total">
-        <span>الإجمالي</span>
-        <strong id="cartTotal">0 ج</strong>
+        <span>Total</span>
+        <strong id="cartTotal">EGP 0</strong>
       </div>
-      <button class="checkout-btn">إتمام الشراء →</button>
-      <button class="cancel-btn" onclick="clearCart()">إلغاء</button>
+      <button class="checkout-btn">Checkout →</button>
+      <button class="cancel-btn" onclick="clearCart()">Cancel</button>
     </div>
 
   </div>
@@ -1358,7 +1351,7 @@
 
         const update = () => {
           current = Math.min(current + step, target);
-          el.textContent = Math.floor(current).toLocaleString('ar-EG');
+          el.textContent = Math.floor(current).toLocaleString('en-US');
           if (current < target) requestAnimationFrame(update);
         };
         update();
@@ -1412,13 +1405,13 @@
       const countEl  = document.getElementById('cartCount');
 
       countEl.textContent = cart.length;
-      totalEl.textContent = total.toLocaleString('ar-EG') + ' ج';
+      totalEl.textContent = 'EGP ' + total.toLocaleString('en-US');
 
       if (cart.length === 0) {
         itemsEl.innerHTML = `
           <div class="cart-empty">
             <span class="icon">🛒</span>
-            <p>الكارت فاضي — تسوّق دلوقتي!</p>
+            <p>Your cart is empty — start shopping!</p>
           </div>`;
         return;
       }
@@ -1431,7 +1424,7 @@
             <p class="cart-item-size">M</p>
           </div>
           <div>
-            <p class="cart-item-price">${item.price.toLocaleString('ar-EG')} ج</p>
+            <p class="cart-item-price">EGP ${item.price.toLocaleString('en-US')}</p>
           </div>
         </div>
       `).join('');
@@ -1450,7 +1443,7 @@
         return;
       }
       input.style.outline = '';
-      alert('شكراً على اشتراكك! 🎉');
+      alert('Thanks for subscribing! 🎉');
       input.value = '';
     }
 
@@ -1557,7 +1550,7 @@
     }
 
     function clearCart() {
-      if (!confirm("هل أنت متأكد من إلغاء جميع المنتجات؟")) return;
+      if (!confirm("Are you sure you want to remove all items?")) return;
       cart = [];
       total = 0;
       renderCart();
