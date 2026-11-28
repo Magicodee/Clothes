@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Oversized Black Hoodie — DRIP</title>
+  <title>Oversized Black Hoodie — MAGICODE</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -21,8 +21,8 @@
       --clr-muted:     rgba(255,255,255,0.72);
       --clr-border:    rgba(255,255,255,0.12);
 
-      --font-display:  'Bebas Neue', 'Cairo', sans-serif;
-      --font-body:     'Cairo', 'Barlow', sans-serif;
+      --font-display:  'Bebas Neue', 'Barlow', sans-serif;
+      --font-body:     'Barlow', sans-serif;
 
       --radius:        12px;
       --transition:    0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
@@ -107,7 +107,7 @@
       gap: 1rem;
       min-width: 0;
     }
-    /* الـ sticky على الديسكتوب بس — على الموبايل كان بيخلي الوصف يعدي فوق الصورة */
+    /* sticky on desktop only — on mobile it made the description overlap the image */
     @media (min-width: 901px) {
       .gallery { position: sticky; top: 6rem; align-self: start; }
     }
@@ -379,7 +379,7 @@
       max-width: 70ch; color: var(--clr-muted); line-height: 2; font-size: 1rem;
     }
     .desc-content h4 { color: var(--clr-text); margin: 1.5rem 0 0.6rem; font-size: 1.1rem; }
-    .desc-content ul { padding-right: 1.2rem; margin-top: 0.5rem; }
+    .desc-content ul { padding-left: 1.2rem; margin-top: 0.5rem; }
     .desc-content li { margin-bottom: 0.4rem; }
 
     .size-table {
@@ -450,11 +450,8 @@
     }
     .toast .check { color: #4ade80; font-size: 1.1rem; }
 
-    /* ── ARABIC: بلاش letter-spacing على العربي (بيفصل الحروف) ── */
-    .product-title, .related-title, .nav-links a, .tab-btn,
-    .btn-add-cart, .option-label, .product-category {
-      letter-spacing: 0; text-transform: none;
-    }
+    /* ── TYPOGRAPHY: Bebas Neue only ships in regular weight ── */
+    .product-title, .related-title { font-weight: 400; }
 
     .related-img { overflow: hidden; }
     .related-img img { height: 100%; }
@@ -491,6 +488,91 @@
       .related-name { font-size: 0.85rem; }
       .toast { width: 90vw; font-size: 0.85rem; }
     }
+
+    /* ============================================================
+       PREMIUM REDESIGN — matches the new home page
+       (light gallery page, dark nav / cart / toast; delete this block to undo)
+       ============================================================ */
+    :root {
+      --clr-bg: #f1f1ef; --clr-surface: #ffffff; --clr-card: #e3e3e0;
+      --clr-accent: #0e1b26; --clr-gold: #8a6a3a; --clr-text: #0e1b26;
+      --clr-muted: #5d6b77; --clr-border: rgba(14,27,38,.14);
+      --font-display: 'Archivo', system-ui, sans-serif;
+      --font-body:    'Archivo', system-ui, sans-serif;
+      --radius: 2px;
+    }
+    body { -webkit-font-smoothing: antialiased; }
+    :focus-visible { outline: 2px solid var(--clr-accent); outline-offset: 3px; }
+    ::-webkit-scrollbar-track { background: var(--clr-bg); }
+
+    /* dark zones keep their own palette */
+    nav, #cartSidebar, .toast {
+      --clr-text: #f5f7fa; --clr-accent: #ffffff; --clr-muted: rgba(255,255,255,.78);
+      --clr-border: rgba(255,255,255,.16); --clr-surface: #0e1b26;
+    }
+    nav { background: rgba(14,27,38,.94); padding: 1.3rem 4vw; }
+    .nav-logo, .nav-logo:hover { font-weight: 800; font-size: 1.15rem; letter-spacing: .38em; }
+    .nav-links a { font-size: .8rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+    #cartSidebar { color: #fff; }
+    #cartSidebar h3 { font-weight: 700 !important; font-size: 1.05rem !important; letter-spacing: .1em; text-transform: uppercase; }
+    #cartSidebar .btn-add-cart { background: #fff; color: #0e1b26; border-radius: 0; }
+    .toast { border-color: rgba(255,255,255,.4); }
+
+    .breadcrumb { padding: 7rem 4vw 1.2rem; font-size: .8rem; letter-spacing: .02em; }
+    .product-main { padding: .5rem 4vw 5rem; gap: 4.5rem; }
+
+    /* gallery */
+    .thumb-item img { border-radius: 0; opacity: .6; }
+    .thumb-item:hover img, .thumb-item.active img { border-color: var(--clr-ink, #0e1b26); }
+    .main-image-wrap { border-radius: 0; background: var(--clr-card); }
+    .slide-nav { background: rgba(255,255,255,.9); color: #0e1b26; border: 0; backdrop-filter: none; }
+    .slide-nav:hover { background: #0e1b26; color: #fff; }
+    .slide-dot { background: rgba(255,255,255,.6); }
+    .slide-dot.active { background: #fff; }
+    .gallery-badge { border-radius: 0; background: #0e1b26; color: #fff; letter-spacing: .1em; }
+    .zoom-hint { border-radius: 0; background: rgba(255,255,255,.9); color: #0e1b26; }
+
+    /* info panel */
+    .product-category { color: var(--clr-muted); font-size: .85rem; letter-spacing: .02em; }
+    .product-title { font-weight: 800; text-transform: uppercase; letter-spacing: -.035em; line-height: .98; font-size: clamp(2.2rem, 4.2vw, 3.6rem); }
+    .stars { color: var(--clr-gold); }
+    .price-current { font-weight: 600; font-size: 1.7rem; letter-spacing: 0; color: var(--clr-text); }
+    .price-old { color: #8b96a0; }
+    .price-discount { border-radius: 0; font-size: .72rem; letter-spacing: .06em; }
+    .product-description { color: var(--clr-muted); }
+    .option-label { font-size: .8rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
+    .color-swatch.active { border-color: #0e1b26; }
+    .size-box { border-radius: 0; background: none; }
+    .size-box.active { background: #0e1b26; color: #fff; border-color: #0e1b26; }
+    .qty-selector button:hover { background: var(--clr-card); color: #0e1b26; }
+    .btn-add-cart { background: #0e1b26; color: #fff; border-radius: 0; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; }
+    .btn-add-cart:hover { transform: none; box-shadow: none; background: #1f3547; }
+    .btn-add-cart.added { background: #2f8f5b; }
+    .btn-wishlist-lg { background: none; }
+    .trust-row { border-radius: 0; background: var(--clr-border); }
+    .trust-item { background: var(--clr-bg); }
+
+    /* tabs, reviews */
+    .tab-btn { font-size: .8rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+    .tab-btn::after { background: #0e1b26; }
+    .size-table th { color: var(--clr-text); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+    .size-table tr:hover td { background: var(--clr-card); color: var(--clr-text); }
+    .review-score .big-num { color: var(--clr-text); font-weight: 300; letter-spacing: -.04em; }
+    .review-bar-fill { background: #0e1b26; }
+
+    /* related: image-led, no cards */
+    .related-title { font-weight: 700; text-transform: uppercase; letter-spacing: -.035em; font-size: clamp(1.8rem, 3.6vw, 2.8rem); }
+    .related-card { background: none; border: 0; border-radius: 0; }
+    .related-card:hover { transform: none; }
+    .related-img { background: var(--clr-card); }
+    .related-info { padding: .9rem 0 0; }
+    .related-name { font-weight: 500; }
+    .related-price { font-weight: 600; font-size: .95rem; color: var(--clr-text); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+    @media (max-width: 600px) { .nav-logo, .nav-logo:hover { font-size: 1rem; } }
   </style>
 </head>
 
@@ -500,12 +582,12 @@
   <nav>
     <a href="index.html" class="nav-logo">MAGICODE</a>
     <ul class="nav-links">
-      <li><a href="index.html#products">المنتجات</a></li>
-      <li><a href="index.html#featured">المميز</a></li>
-      <li><a href="index.html#testimonials">آراء العملاء</a></li>
-      <li><a href="index.html#newsletter">تواصل معنا</a></li>
+      <li><a href="index.html#products">Products</a></li>
+      <li><a href="index.html#featured">Featured</a></li>
+      <li><a href="index.html#testimonials">Reviews</a></li>
+      <li><a href="index.html#newsletter">Contact Us</a></li>
     </ul>
-    <button class="cart-btn" onclick="toggleCart()" aria-label="عربة التسوق">
+    <button class="cart-btn" onclick="toggleCart()" aria-label="Shopping cart">
       🛒
       <span class="cart-count" id="cartCount">0</span>
     </button>
@@ -513,9 +595,9 @@
 
   <!-- BREADCRUMB -->
   <div class="breadcrumb">
-    <a href="index.html">الرئيسية</a>
+    <a href="index.html">Home</a>
     <span class="sep">/</span>
-    <a href="index.html#products">هوديز</a>
+    <a href="index.html#products">Hoodies</a>
     <span class="sep">/</span>
     <span class="current" id="breadcrumbName">Oversized Black Hoodie</span>
   </div>
@@ -528,28 +610,28 @@
 
       <div class="thumb-list" id="thumbList">
         <div class="thumb-item active" onclick="goToSlide(1)">
-          <img src="https://res.cloudinary.com/df5qqg0v0/image/upload/v1782500581/74624a65a15ddac1675401a239e2f9dc_ttkuxl.jpg" alt="صوره١" class="image">
+          <img src="https://res.cloudinary.com/df5qqg0v0/image/upload/v1782500581/74624a65a15ddac1675401a239e2f9dc_ttkuxl.jpg" alt="Image 1" class="image">
         </div>
         <div class="thumb-item" onclick="goToSlide(2)">
-          <img src="https://res.cloudinary.com/df5qqg0v0/image/upload/v1782500581/74624a65a15ddac1675401a239e2f9dc_ttkuxl.jpg" alt="صوره٢" class="image"></div>
+          <img src="https://res.cloudinary.com/df5qqg0v0/image/upload/v1782500581/74624a65a15ddac1675401a239e2f9dc_ttkuxl.jpg" alt="Image 2" class="image"></div>
         <div class="thumb-item" onclick="goToSlide(3)">
-          <img src="https://res.cloudinary.com/df5qqg0v0/image/upload/v1782500581/74624a65a15ddac1675401a239e2f9dc_ttkuxl.jpg" alt="صوره٣" class="image"></div>
+          <img src="https://res.cloudinary.com/df5qqg0v0/image/upload/v1782500581/74624a65a15ddac1675401a239e2f9dc_ttkuxl.jpg" alt="Image 3" class="image"></div>
         <div class="thumb-item" onclick="goToSlide(4)">
-          <img src="https://res.cloudinary.com/df5qqg0v0/image/upload/v1782500581/74624a65a15ddac1675401a239e2f9dc_ttkuxl.jpg" alt="صوره٤" class="image"></div>
+          <img src="https://res.cloudinary.com/df5qqg0v0/image/upload/v1782500581/74624a65a15ddac1675401a239e2f9dc_ttkuxl.jpg" alt="Image 4" class="image"></div>
       </div>
 
       <div class="main-image-wrap">
 
-        <img class="mySlides" src="https://res.cloudinary.com/df5qqg0v0/image/upload/v1782500581/74624a65a15ddac1675401a239e2f9dc_ttkuxl.jpg"  alt="صورة 1" onerror="this.style.display='none'">
-        <img class="mySlides" src="img_lights.jpg"    alt="صورة 2" onerror="this.style.display='none'">
-        <img class="mySlides" src="img_mountains.jpg" alt="صورة 3" onerror="this.style.display='none'">
-        <img class="mySlides" src="img_forest.jpg"    alt="صورة 4" onerror="this.style.display='none'">
+        <img class="mySlides" src="https://res.cloudinary.com/df5qqg0v0/image/upload/v1782500581/74624a65a15ddac1675401a239e2f9dc_ttkuxl.jpg"  alt="Image 1" onerror="this.style.display='none'">
+        <img class="mySlides" src="img_lights.jpg"    alt="Image 2" onerror="this.style.display='none'">
+        <img class="mySlides" src="img_mountains.jpg" alt="Image 3" onerror="this.style.display='none'">
+        <img class="mySlides" src="img_forest.jpg"    alt="Image 4" onerror="this.style.display='none'">
 
         <span class="gallery-badge">New Drop</span>
-        <span class="zoom-hint">🔍 اضغط للتكبير</span>
+        <span class="zoom-hint">🔍 Click to zoom</span>
 
-        <button class="slide-nav prev" onclick="plusDivs(-1)" aria-label="السابق">&#10094;</button>
-        <button class="slide-nav next" onclick="plusDivs(+1)" aria-label="التالي">&#10095;</button>
+        <button class="slide-nav prev" onclick="plusDivs(-1)" aria-label="Previous">&#10094;</button>
+        <button class="slide-nav next" onclick="plusDivs(+1)" aria-label="Next">&#10095;</button>
 
         <div class="slide-dots" id="slideDots"></div>
 
@@ -559,43 +641,43 @@
     <!-- INFO PANEL -->
     <div class="product-info-panel">
 
-      <p class="product-category">هوديز / كولكشن 2025</p>
+      <p class="product-category">Hoodies / 2025 Collection</p>
       <h1 class="product-title" id="productName">Oversized Black Hoodie</h1>
 
       <div class="rating-row">
         <span class="stars">★★★★★</span>
-        <a href="#reviews" class="rating-count" onclick="switchTab('reviews')">(127 تقييم)</a>
+        <a href="#reviews" class="rating-count" onclick="switchTab('reviews')">(127 reviews)</a>
       </div>
 
       <div class="price-row">
-        <span class="price-current">299 ج</span>
-        <span class="price-old">350 ج</span>
-        <span class="price-discount">وفّر 15%</span>
+        <span class="price-current">EGP 299</span>
+        <span class="price-old">EGP 350</span>
+        <span class="price-discount">Save 15%</span>
       </div>
 
       <p class="product-description">
-        هودي أوفرسايز بقماش قطن مفرّش 380 جرام — كثيف، دافي، ومريح للارتداء اليومي.
-        تصميم بسيط بخامة عالية الجودة بتدوم طويل من غير ما تفقد شكلها بعد الغسيل.
+        Oversized hoodie in 380 GSM brushed cotton fleece — thick, warm, and comfortable for everyday wear.
+        A simple design in high-quality fabric that lasts and keeps its shape after washing.
       </p>
 
       <!-- COLOR -->
       <div class="option-group">
         <div class="option-label">
-          <span>اللون</span>
-          <span class="selected-value" id="selectedColor">أسود</span>
+          <span>Color</span>
+          <span class="selected-value" id="selectedColor">Black</span>
         </div>
         <div class="color-options">
-          <div class="color-swatch active" data-color="black" data-label="أسود" onclick="selectColor(this)"></div>
-          <div class="color-swatch" data-color="cream" data-label="كريمي" onclick="selectColor(this)"></div>
-          <div class="color-swatch" data-color="olive" data-label="زيتي" onclick="selectColor(this)"></div>
+          <div class="color-swatch active" data-color="black" data-label="Black" onclick="selectColor(this)"></div>
+          <div class="color-swatch" data-color="cream" data-label="Cream" onclick="selectColor(this)"></div>
+          <div class="color-swatch" data-color="olive" data-label="Olive" onclick="selectColor(this)"></div>
         </div>
       </div>
 
       <!-- SIZE -->
       <div class="option-group">
         <div class="option-label">
-          <span>المقاس</span>
-          <a href="#" class="size-guide-link" onclick="switchTab('sizing'); return false;">دليل المقاسات 📏</a>
+          <span>Size</span>
+          <a href="#" class="size-guide-link" onclick="switchTab('sizing'); return false;">Size Guide 📏</a>
         </div>
         <div class="size-options" id="sizeOptions">
           <div class="size-box" data-size="S" onclick="selectSize(this)">S</div>
@@ -614,26 +696,26 @@
           <button onclick="changeQty(1)">+</button>
         </div>
         <button class="btn-add-cart" id="addCartBtn" onclick="addToCartFromProduct()">
-          <span>أضف للكارت</span> 🛒
+          <span>Add to Cart</span> 🛒
         </button>
         <button class="btn-wishlist-lg" onclick="this.classList.toggle('active'); this.textContent = this.classList.contains('active') ? '♥' : '♡'">♡</button>
       </div>
 
-      <p class="stock-note"><span class="stock-dot"></span> متوفر — هيوصلك في 2-4 أيام عمل</p>
+      <p class="stock-note"><span class="stock-dot"></span> In stock — delivered in 2–4 business days</p>
 
       <!-- TRUST BADGES -->
       <div class="trust-row">
         <div class="trust-item">
           <div class="icon">🚚</div>
-          <div class="label">توصيل مجاني فوق 500ج</div>
+          <div class="label">Free delivery over EGP 500</div>
         </div>
         <div class="trust-item">
           <div class="icon">↩️</div>
-          <div class="label">إرجاع خلال 14 يوم</div>
+          <div class="label">Returns within 14 days</div>
         </div>
         <div class="trust-item">
           <div class="icon">🔒</div>
-          <div class="label">دفع آمن 100%</div>
+          <div class="label">100% secure payment</div>
         </div>
       </div>
 
@@ -643,27 +725,27 @@
   <!-- TABS -->
   <section class="tabs-section" id="reviews">
     <div class="tabs-nav">
-      <button class="tab-btn active" data-tab="description" onclick="switchTab('description')">الوصف</button>
-      <button class="tab-btn" data-tab="sizing" onclick="switchTab('sizing')">دليل المقاسات</button>
-      <button class="tab-btn" data-tab="reviews" onclick="switchTab('reviews')">التقييمات (127)</button>
+      <button class="tab-btn active" data-tab="description" onclick="switchTab('description')">Description</button>
+      <button class="tab-btn" data-tab="sizing" onclick="switchTab('sizing')">Size Guide</button>
+      <button class="tab-btn" data-tab="reviews" onclick="switchTab('reviews')">Reviews (127)</button>
     </div>
 
     <div class="tab-panel active" id="panel-description">
       <div class="desc-content">
-        <p>هودي أوفرسايز مصمم بعناية ليكون قطعة أساسية في خزانتك. خامة قطن مفرّش ثقيلة (380 جم) بتدي إحساس فخامة وراحة في نفس الوقت.</p>
-        <h4>المواصفات</h4>
+        <p>An oversized hoodie carefully designed to be a staple in your wardrobe. The heavy brushed cotton fabric (380 GSM) feels luxurious and comfortable at the same time.</p>
+        <h4>Specifications</h4>
         <ul>
-          <li>100% قطن مفرّش (Heavyweight Fleece)</li>
-          <li>قصة أوفرسايز مريحة</li>
-          <li>قبعة مبطنة بحبل تنظيم</li>
-          <li>جيب كنغرو من الأمام</li>
-          <li>أكمام محبوكة بطول إضافي</li>
+          <li>100% brushed cotton (Heavyweight Fleece)</li>
+          <li>Comfortable oversized fit</li>
+          <li>Lined hood with drawstring</li>
+          <li>Front kangaroo pocket</li>
+          <li>Ribbed cuffs with extra length</li>
         </ul>
-        <h4>العناية بالمنتج</h4>
+        <h4>Care Instructions</h4>
         <ul>
-          <li>غسيل بارد لا يتجاوز 30 درجة</li>
-          <li>لا يُستخدم مبيض</li>
-          <li>يُترك ليجف طبيعياً بدون نشر مباشر للشمس</li>
+          <li>Cold wash, max 30°C</li>
+          <li>Do not use bleach</li>
+          <li>Air dry, out of direct sunlight</li>
         </ul>
       </div>
     </div>
@@ -672,10 +754,10 @@
       <table class="size-table">
         <thead>
           <tr>
-            <th>المقاس</th>
-            <th>الصدر (سم)</th>
-            <th>الطول (سم)</th>
-            <th>الكم (سم)</th>
+            <th>Size</th>
+            <th>Chest (cm)</th>
+            <th>Length (cm)</th>
+            <th>Sleeve (cm)</th>
           </tr>
         </thead>
         <tbody>
@@ -686,7 +768,7 @@
         </tbody>
       </table>
       <p style="margin-top:1.5rem; color:var(--clr-muted); font-size:0.95rem;">
-        💡 نصيحة: لو بين مقاسين، اختار المقاس الأكبر للحصول على قصة أوفرسايز أفضل.
+        💡 Tip: If you're between sizes, go with the larger one for a better oversized fit.
       </p>
     </div>
 
@@ -695,7 +777,7 @@
         <div class="review-score">
           <div class="big-num">4.9</div>
           <div class="stars">★★★★★</div>
-          <p style="font-size:0.8rem; color:var(--clr-muted); margin-top:0.3rem;">127 تقييم</p>
+          <p style="font-size:0.8rem; color:var(--clr-muted); margin-top:0.3rem;">127 reviews</p>
         </div>
         <div class="review-bars">
           <div class="review-bar-row"><span>5★</span><div class="review-bar-track"><div class="review-bar-fill" style="width:88%"></div></div><span>88%</span></div>
@@ -708,61 +790,61 @@
 
       <div class="review-card">
         <div class="review-head">
-          <span class="review-name">أحمد سامي</span>
-          <span class="review-date">منذ 3 أيام</span>
+          <span class="review-name">Ahmed Sami</span>
+          <span class="review-date">3 days ago</span>
         </div>
         <div class="review-stars">★★★★★</div>
-        <p class="review-text">الخامة فعلاً تحفة وثقيلة بشكل حلو. المقاس L جالي مضبوط مع إني بحب أوفرسايز.</p>
+        <p class="review-text">The fabric is truly a masterpiece — nicely heavy. Size L fit me perfectly even though I like oversized.</p>
       </div>
       <div class="review-card">
         <div class="review-head">
-          <span class="review-name">سلمى علي</span>
-          <span class="review-date">منذ أسبوع</span>
+          <span class="review-name">Salma Ali</span>
+          <span class="review-date">1 week ago</span>
         </div>
         <div class="review-stars">★★★★★</div>
-        <p class="review-text">التوصيل سريع والتعبئة كانت محترمة جداً. الهودي زي الصور بالظبط.</p>
+        <p class="review-text">Fast delivery and very respectable packaging. The hoodie is exactly like the photos.</p>
       </div>
       <div class="review-card">
         <div class="review-head">
-          <span class="review-name">محمد عبدالله</span>
-          <span class="review-date">منذ أسبوعين</span>
+          <span class="review-name">Mohamed Abdullah</span>
+          <span class="review-date">2 weeks ago</span>
         </div>
         <div class="review-stars">★★★★☆</div>
-        <p class="review-text">جودة حلوة بس كنت حابب لو فيه ألوان أكتر. هطلب تاني أكيد.</p>
+        <p class="review-text">Great quality, but I wish there were more colors. I'll definitely order again.</p>
       </div>
     </div>
   </section>
 
   <!-- RELATED -->
   <section class="related-section">
-    <h2 class="related-title">قد يعجبك أيضاً</h2>
+    <h2 class="related-title">You May Also Like</h2>
     <div class="related-grid">
       <a href="product.html" class="related-card">
         <div class="related-img"></div>
         <div class="related-info">
           <p class="related-name">Vintage Washed Hoodie</p>
-          <p class="related-price">349 ج</p>
+          <p class="related-price">EGP 349</p>
         </div>
       </a>
       <a href="product.html" class="related-card">
         <div class="related-img"></div>
         <div class="related-info">
           <p class="related-name">Cream Zip Hoodie</p>
-          <p class="related-price">269 ج</p>
+          <p class="related-price">EGP 269</p>
         </div>
       </a>
       <a href="product.html" class="related-card">
         <div class="related-img"></div>
         <div class="related-info">
           <p class="related-name">Acid Wash Hoodie</p>
-          <p class="related-price">319 ج</p>
+          <p class="related-price">EGP 319</p>
         </div>
       </a>
       <a href="product.html" class="related-card">
         <div class="related-img"></div>
         <div class="related-info">
           <p class="related-name">Essential Drop-Shoulder Tee</p>
-          <p class="related-price">149 ج</p>
+          <p class="related-price">EGP 149</p>
         </div>
       </a>
     </div>
@@ -775,28 +857,28 @@
   <div class="cart-sidebar" id="cartSidebar"
     style="position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);background:var(--clr-surface);border-left:1px solid var(--clr-border);z-index:860;transform:translateX(100%);transition:transform .4s;display:flex;flex-direction:column;overflow:hidden;">
     <div style="padding:1.5rem 1.8rem;border-bottom:1px solid var(--clr-border);display:flex;align-items:center;justify-content:space-between;">
-      <h3 style="font-family:var(--font-display);font-weight:800;font-size:1.5rem;">الكارت 🛒</h3>
+      <h3 style="font-family:var(--font-display);font-weight:400;font-size:1.5rem;">Cart 🛒</h3>
       <button onclick="toggleCart()" style="font-size:1.3rem;color:var(--clr-muted);">✕</button>
     </div>
     <div id="cartItems" style="flex:1;overflow-y:auto;padding:1.5rem 1.8rem;">
       <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:1rem;color:var(--clr-muted);text-align:center;">
         <span style="font-size:3rem;opacity:0.4;">🛒</span>
-        <p>الكارت فاضي — تسوّق دلوقتي!</p>
+        <p>Your cart is empty — start shopping!</p>
       </div>
     </div>
     <div style="padding:1.5rem 1.8rem;border-top:1px solid var(--clr-border);">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem;">
-        <span style="font-size:0.9rem;color:var(--clr-muted);">الإجمالي</span>
-        <strong id="cartTotal" style="font-family:var(--font-display);font-size:2rem;color:var(--clr-accent);">0 ج</strong>
+        <span style="font-size:0.9rem;color:var(--clr-muted);">Total</span>
+        <strong id="cartTotal" style="font-family:var(--font-display);font-size:2rem;color:var(--clr-accent);">EGP 0</strong>
       </div>
-      <button class="btn-add-cart" style="width:100%;height:56px;">إتمام الشراء →</button>
+      <button class="btn-add-cart" style="width:100%;height:56px;">Checkout →</button>
     </div>
   </div>
 
   <!-- TOAST -->
   <div class="toast" id="toast">
     <span class="check">✓</span>
-    <span id="toastMsg">تمت الإضافة للكارت بنجاح</span>
+    <span id="toastMsg">Added to cart successfully</span>
   </div>
 
   <!-- JAVASCRIPT -->
@@ -807,7 +889,7 @@
       name:  'Oversized Black Hoodie',
       price: 299,
       image: 'https://res.cloudinary.com/df5qqg0v0/image/upload/v1782500581/74624a65a15ddac1675401a239e2f9dc_ttkuxl.jpg',
-      color: 'أسود',
+      color: 'Black',
       size:  'M',
       qty:   1
     };
@@ -890,18 +972,18 @@
         total += PRODUCT.price;
       }
       renderCart();
-      showToast(`تمت إضافة ${PRODUCT.qty} × ${PRODUCT.name} (${PRODUCT.size})`);
+      showToast(`Added ${PRODUCT.qty} × ${PRODUCT.name} (${PRODUCT.size}) to cart`);
       btn.classList.add('added');
-      btn.querySelector('span').textContent = 'تمت الإضافة ✓';
+      btn.querySelector('span').textContent = 'Added ✓';
       setTimeout(() => {
         btn.classList.remove('added');
-        btn.querySelector('span').textContent = 'أضف للكارت';
+        btn.querySelector('span').textContent = 'Add to Cart';
       }, 1500);
     }
 
     function renderCart() {
       document.getElementById('cartCount').textContent = cart.length;
-      document.getElementById('cartTotal').textContent = total.toLocaleString('ar-EG') + ' ج';
+      document.getElementById('cartTotal').textContent = 'EGP ' + total.toLocaleString('en-US');
       if (!cart.length) return;
       document.getElementById('cartItems').innerHTML = cart.map(item => `
         <div style="display:grid;grid-template-columns:60px 1fr auto;gap:1rem;align-items:center;padding:1rem 0;border-bottom:1px solid var(--clr-border);">
@@ -910,7 +992,7 @@
             <p style="font-size:0.9rem;font-weight:700;">${item.name}</p>
             <p style="font-size:0.75rem;color:var(--clr-muted);margin-top:0.25rem;">${item.color} / ${item.size}</p>
           </div>
-          <p style="font-family:var(--font-display);font-size:1.1rem;color:var(--clr-accent);">${item.price.toLocaleString('ar-EG')} ج</p>
+          <p style="font-family:var(--font-display);font-size:1.1rem;color:var(--clr-accent);">EGP ${item.price.toLocaleString('en-US')}</p>
         </div>
       `).join('');
     }
